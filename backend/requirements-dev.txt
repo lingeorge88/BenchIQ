@@ -1,0 +1,5 @@
+# Offline tooling (figure ingestion, evaluation, tests). Not installed in the Cloud Run image.
+-r requirements.txt
+pymupdf==2.2
+pillow==13.0.0
+pytest

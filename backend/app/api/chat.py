@@ -115,6 +115,8 @@ def _track_tool(ctx: RequestContext, tool_name: str):
         ctx.kb_used = True
     elif tool_name == "web_search":
         ctx.web_used = True
+    elif tool_name == "search_figures":
+        ctx.figures_used = True
     elif tool_name == "ask_clarification":
         ctx.clarification_used = True
 

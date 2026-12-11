@@ -51,6 +51,10 @@ app.include_router(chat.router)
 app.include_router(tts.router)
 app.include_router(stt.router)
 
+# Figures extracted by scripts/ingest_figures.py. Mounted before the SPA catch-all at "/".
+os.makedirs(config.FIGURES_DIR, exist_ok=True)
+app.mount(config.FIGURES_URL_PREFIX, StaticFiles(directory=config.FIGURES_DIR), name="figures")
+
 frontend_build = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "build")
 if os.path.isdir(frontend_build):
     app.mount("/", StaticFiles(directory=frontend_build, html=True), name="static")

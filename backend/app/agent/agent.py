@@ -1,6 +1,7 @@
 from google.adk.agents import LlmAgent
 from google.genai import types
-from app.retrieval.legacy_retriever import LegacyRetriever
+from app.retrieval.legacy_retriever import LegacyRetriever, ANALYZER_SOURCE_MAP
+from app.retrieval.figure_retriever import FigureRetriever
 from app.search.tavily_search import TavilySearch
 from app.agent.instructions import AGENT_INSTRUCTION
 from app.agent.normalizer import normalize_analyzer
@@ -10,6 +11,7 @@ import logging
 logger = logging.getLogger("medical_chat")
 
 _retriever = LegacyRetriever()
+_figure_retriever = FigureRetriever()
 _web_search = TavilySearch()
 
 
@@ -67,6 +69,53 @@ def search_knowledge_base(query: str) -> str:
         )
 
     return output
+
+
+def search_figures(query: str) -> str:
+    """Search the figures, diagrams, photos and illustrations extracted from the documentation.
+
+    Use this tool when the user wants to SEE something or a visual would help: "show me",
+    "diagram", "picture", "what does X look like", "where is X located", component layouts,
+    procedure step illustrations, and how to read/interpret a test result (positive, negative,
+    invalid). Covers the AU5812, AU680 and DXI800 IFUs plus the Alere hCG and Sure-Vue Mono
+    test kit documents. Can be combined with search_knowledge_base for text instructions.
+
+    Args:
+        query: A description of the figure to find, e.g. "AU680 reagent probe location" or
+            "mono test positive result strip".
+
+    Returns:
+        Up to 3 matching figures, each with a markdown image tag, its source document and page,
+        and a caption describing what the figure shows.
+    """
+    try:
+        product = normalize_analyzer(query)
+        results = _figure_retriever.search_figures(
+            query, top_k=3, mode="fused", source_filter=ANALYZER_SOURCE_MAP.get(product) if product else None
+        )
+    except Exception as e:
+        logger.error(f"Figure search failed: {type(e).__name__}: {e}")
+        return "Figure search is temporarily unavailable. Answer from the text documentation instead."
+
+    if not results:
+        return "NO FIGURES FOUND for this query. Answer from the text documentation instead."
+
+    formatted = []
+    for i, r in enumerate(results, 1):
+        doc = (r.source or "").split("/")[-1]
+        page = f", Page: {r.page}" if r.page is not None else ""
+        label = f" ({r.figure_label})" if r.figure_label else ""
+        alt = (r.figure_label or r.caption.split(".")[0])[:80].replace("[", "").replace("]", "")
+        formatted.append(
+            f"Figure {i}{label} [{doc}{page}]\n"
+            f"Image markdown: ![{alt}]({r.image_url})\n"
+            f"Caption: {r.caption}"
+            + (f"\nVisible text: {r.visible_text}" if r.visible_text else "")
+        )
+    return (
+        "\n\n---\n\n".join(formatted)
+        + "\n\nOnly include figures whose caption actually matches the question; ignore the rest."
+    )
 
 
 def web_search(query: str) -> str:
@@ -132,7 +181,7 @@ def build_agent(model: str) -> LlmAgent:
         name="medical_assistant",
         description="Medical laboratory analyzer specialist with access to IFU documentation and web search.",
         instruction=AGENT_INSTRUCTION,
-        tools=[search_knowledge_base, web_search, ask_clarification],
+        tools=[search_knowledge_base, search_figures, web_search, ask_clarification],
         generate_content_config=generate_content_config,
     )
 

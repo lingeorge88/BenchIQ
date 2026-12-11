@@ -208,3 +208,8 @@ __marimo__/
 .adk/
 bm25_cache.pkl
 sessions.db
+
+# Figure ingestion output (regenerate with: cd backend && python -m scripts.ingest_figures)
+backend/static/figures/
+.figure_preview/
+backend/figure_rejects.json

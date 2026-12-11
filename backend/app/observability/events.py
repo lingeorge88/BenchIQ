@@ -47,6 +47,7 @@ def error_event(message: str) -> str:
 
 TOOL_MESSAGES = {
     "search_knowledge_base": "Searching analyzer documentation…",
+    "search_figures": "Looking for relevant figures…",
     "web_search": "Checking web sources…",
     "ask_clarification": "Preparing clarification…",
 }

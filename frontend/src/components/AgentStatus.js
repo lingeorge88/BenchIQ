@@ -3,10 +3,12 @@ import { Box, Typography, CircularProgress } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import LanguageIcon from '@mui/icons-material/Language';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 
 const ICONS = {
   search_knowledge_base: <SearchIcon sx={{ fontSize: 14 }} />,
   web_search: <LanguageIcon sx={{ fontSize: 14 }} />,
+  search_figures: <ImageOutlinedIcon sx={{ fontSize: 14 }} />,
   default: <AutoAwesomeIcon sx={{ fontSize: 14 }} />,
 };
 

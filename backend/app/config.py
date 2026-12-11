@@ -53,6 +53,18 @@ TRUST_FORWARDED_FOR = os.environ.get(
     "TRUST_FORWARDED_FOR", "true" if os.environ.get("ENVIRONMENT") == "production" else "false"
 ).lower() == "true"
 
+# Multimodal figure RAG: images live in a separate collection with two vector fields
+# (caption text embedding + native image embedding from a shared text/image space).
+FIRESTORE_FIGURES_COLLECTION = "medical_figures"
+MULTIMODAL_EMBEDDING_MODEL = "multimodalembedding@001"
+MULTIMODAL_EMBEDDING_DIMENSION = 1408
+MULTIMODAL_EMBEDDING_LOCATION = os.environ.get("MULTIMODAL_EMBEDDING_LOCATION", "us-central1")
+# Captioning runs once at ingestion (never per query). gemini-3.5-flash-lite ($0.30/$2.50 per 1M) with
+# media_resolution=LOW: ~924 figure candidates cost ~$0.45. Override with CAPTION_MODEL=<model>.
+CAPTION_MODEL = os.environ.get("CAPTION_MODEL", "gemini-3.5-flash-lite")
+FIGURES_DIR = os.path.join(os.path.dirname(__file__), "..", "static", "figures")
+FIGURES_URL_PREFIX = "/figures"
+
 FIRESTORE_CHUNKS_COLLECTION = "medical_chunks"
 FIRESTORE_SESSIONS_COLLECTION = "adk_sessions"
 FIRESTORE_RATE_LIMITS_COLLECTION = "rate_limits"

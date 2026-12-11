@@ -5,10 +5,21 @@ import SmartToyOutlinedIcon from '@mui/icons-material/SmartToyOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import SearchIcon from '@mui/icons-material/Search';
 import LanguageIcon from '@mui/icons-material/Language';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 
 const TOOL_LABELS = {
   search_knowledge_base: { label: 'Knowledge Base', icon: <SearchIcon sx={{ fontSize: 12 }} /> },
+  search_figures: { label: 'Figures', icon: <ImageOutlinedIcon sx={{ fontSize: 12 }} /> },
   web_search: { label: 'Web Search', icon: <LanguageIcon sx={{ fontSize: 12 }} /> },
+};
+
+// Figures from the docs render inline; click opens the full-size image in a new tab.
+const MARKDOWN_COMPONENTS = {
+  img: ({ src, alt }) => (
+    <a href={src} target="_blank" rel="noopener noreferrer" title="Open full size">
+      <img src={src} alt={alt || 'Figure'} loading="lazy" />
+    </a>
+  ),
 };
 
 function ChatMessage({ message }) {
@@ -110,10 +121,17 @@ function ChatMessage({ message }) {
             },
             '& img': {
               maxWidth: '100%',
+              maxHeight: 360,
+              objectFit: 'contain',
               borderRadius: '8px',
+              border: '1px solid var(--border)',
+              backgroundColor: '#fff',
+              display: 'block',
+              my: 1,
+              cursor: 'zoom-in',
             },
           }}>
-            <ReactMarkdown>{message.text || (message.streaming ? '' : '...')}</ReactMarkdown>
+            <ReactMarkdown components={MARKDOWN_COMPONENTS}>{message.text || (message.streaming ? '' : '...')}</ReactMarkdown>
           </Box>
           <Typography variant="caption" sx={{
             color: 'var(--text-muted)',

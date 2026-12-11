@@ -19,6 +19,7 @@ class RequestContext:
         self.timings: dict[str, float] = {}
         self.kb_used = False
         self.web_used = False
+        self.figures_used = False
         self.clarification_used = False
         self.status_code = 200
         self.error_type: str | None = None
@@ -44,6 +45,7 @@ class RequestContext:
             "tools_used": self.tools_used,
             "kb_used": self.kb_used,
             "web_used": self.web_used,
+            "figures_used": self.figures_used,
             "status_code": self.status_code,
             "total_ms": total_ms,
         }

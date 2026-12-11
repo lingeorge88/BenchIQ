@@ -218,6 +218,8 @@ ANALYZER_SOURCE_MAP = {
     "AU5812": "5812IFU",
     "AU680": "AU680-IFU",
     "DXI800": "DXI800IFU",
+    "HCG": "hCG_kit",
+    "MONO": "mono_Test",
 }
 
 
