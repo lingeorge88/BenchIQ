@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from google.genai import types
+from google.adk.agents.run_config import RunConfig, StreamingMode
 from app.rate_limit.service import get_rate_limiter
 from app.security.client_ip import client_ip, ip_key
 from app.observability.events import (
@@ -23,6 +24,10 @@ session_service = None
 rate_limiter = None
 APP_NAME = "medical_chat"
 
+
+# Token streaming: the model's text arrives as partial events (deltas) followed by one aggregated
+# non-partial event with the full text. ADK only persists the non-partial events to the session.
+STREAM_CONFIG = RunConfig(streaming_mode=StreamingMode.SSE)
 
 VOICE_INSTRUCTION = (
     "[VOICE MODE: The user is speaking and your answer will be read aloud. "
@@ -216,13 +221,14 @@ async def chat_stream(request: Request, body: ChatRequest):
         ctx = RequestContext(session_id=session_id, model=model_id, client=ip_key(client_ip(request)))
         tools_used = []
         generating = False
+        streamed_current = False  # partial deltas already sent for the model response in progress
 
         try:
             yield status_event("Understanding your request…")
 
             async with asyncio.timeout(config.GENERATION_TIMEOUT):
                 async for event in runner.run_async(
-                    user_id="user", session_id=session_id, new_message=content
+                    user_id="user", session_id=session_id, new_message=content, run_config=STREAM_CONFIG
                 ):
                     for call in event.get_function_calls():
                         tool_name = call.name
@@ -233,14 +239,21 @@ async def chat_stream(request: Request, body: ChatRequest):
                             message = TOOL_MESSAGES.get(tool_name, f"Using {tool_name}…")
                             yield tool_start_event(tool_name, message)
 
-                    if event.content and event.content.parts:
-                        for part in event.content.parts:
-                            if part.text:
-                                if not generating and event.is_final_response():
-                                    generating = True
-                                    ctx.mark_generation_start()
-                                    yield generation_start_event()
-                                yield token_event(part.text)
+                    if not (event.content and event.content.parts):
+                        continue
+                    texts = [p.text for p in event.content.parts if p.text and not getattr(p, "thought", False)]
+                    if event.partial:
+                        streamed_current = streamed_current or bool(texts)
+                    elif streamed_current:
+                        # Aggregated copy of text we already streamed: don't send it twice.
+                        streamed_current = False
+                        continue
+                    for text in texts:
+                        if not generating:
+                            generating = True
+                            ctx.mark_generation_start()
+                            yield generation_start_event()
+                        yield token_event(text)
 
             ctx.log_complete()
             yield done_event(tools_used, _quota_dict(quota_result.state), model_id)

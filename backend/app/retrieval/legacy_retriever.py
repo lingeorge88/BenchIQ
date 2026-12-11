@@ -232,11 +232,13 @@ def _filter_by_analyzer(docs: List[Document], analyzer: str) -> List[Document]:
 
 
 class LegacyRetriever(RetrievalProvider):
-    def search(self, query: str, analyzer: str | None = None, top_k: int = 5) -> List[SearchResult]:
+    def search(self, query: str, analyzer: str | None = None, top_k: int = 5,
+               query_embedding: List[float] | None = None) -> List[SearchResult]:
         import time as _time
         t0 = _time.time()
 
-        query_embedding = embed_query(query)
+        if query_embedding is None:
+            query_embedding = embed_query(query)
         embed_ms = round((_time.time() - t0) * 1000)
 
         t1 = _time.time()

@@ -14,10 +14,14 @@ const TOOL_LABELS = {
 };
 
 // Figures from the docs render inline; click opens the full-size image in a new tab.
+// Backend-relative paths (/figures/...) need the API origin in dev, where the UI runs on :3000.
+const API_URL = process.env.REACT_APP_API_URL ?? '';
+const resolveSrc = src => (src && src.startsWith('/figures/') ? `${API_URL}${src}` : src);
+
 const MARKDOWN_COMPONENTS = {
   img: ({ src, alt }) => (
-    <a href={src} target="_blank" rel="noopener noreferrer" title="Open full size">
-      <img src={src} alt={alt || 'Figure'} loading="lazy" />
+    <a href={resolveSrc(src)} target="_blank" rel="noopener noreferrer" title="Open full size">
+      <img src={resolveSrc(src)} alt={alt || 'Figure'} loading="lazy" />
     </a>
   ),
 };

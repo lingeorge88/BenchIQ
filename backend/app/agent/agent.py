@@ -1,6 +1,6 @@
 from google.adk.agents import LlmAgent
 from google.genai import types
-from app.retrieval.legacy_retriever import LegacyRetriever, ANALYZER_SOURCE_MAP
+from app.retrieval.legacy_retriever import LegacyRetriever, ANALYZER_SOURCE_MAP, embed_query
 from app.retrieval.figure_retriever import FigureRetriever
 from app.search.tavily_search import TavilySearch
 from app.agent.instructions import AGENT_INSTRUCTION
@@ -32,7 +32,8 @@ def search_knowledge_base(query: str) -> str:
     """
     try:
         analyzer = normalize_analyzer(query)
-        results = _retriever.search(query, analyzer=analyzer, top_k=5)
+        query_embedding = embed_query(query)
+        results = _retriever.search(query, analyzer=analyzer, top_k=5, query_embedding=query_embedding)
     except Exception as e:
         logger.error(f"Knowledge base search failed: {type(e).__name__}: {e}")
         return (
@@ -62,6 +63,16 @@ def search_knowledge_base(query: str) -> str:
 
     output = "\n\n---\n\n".join(formatted)
 
+    # Figures printed on the same pages as the top passages ("figures linked to text").
+    try:
+        linked = _figure_retriever.figures_for_pages([(r.source, r.page) for r in results[:3]], query_embedding)
+    except Exception as e:
+        logger.warning(f"Linked-figure lookup failed: {type(e).__name__}: {e}")
+        linked = []
+    if linked:
+        output += "\n\n---\n\nFIGURES ON THESE PAGES (show the one whose caption matches the question, using its exact image markdown):"
+        output += "".join("\n\n" + _format_figure(i, r) for i, r in enumerate(linked, 1))
+
     if results[0].score < 0.1:
         output += (
             "\n\n⚠️ LOW RELEVANCE: These results may not answer the query well. "
@@ -71,11 +82,25 @@ def search_knowledge_base(query: str) -> str:
     return output
 
 
+def _format_figure(i: int, r) -> str:
+    doc = (r.source or "").split("/")[-1]
+    page = f", Page: {r.page}" if r.page is not None else ""
+    label = f" ({r.figure_label})" if r.figure_label else ""
+    alt = (r.figure_label or r.caption.split(".")[0])[:80].replace("[", "").replace("]", "")
+    return (
+        f"Figure {i}{label} [{doc}{page}]\n"
+        f"Image markdown: ![{alt}]({r.image_url})\n"
+        f"Caption: {r.caption}"
+        + (f"\nVisible text: {r.visible_text}" if r.visible_text else "")
+    )
+
+
 def search_figures(query: str) -> str:
     """Search the figures, diagrams, photos and illustrations extracted from the documentation.
 
     Use this tool when the user wants to SEE something or a visual would help: "show me",
-    "diagram", "picture", "what does X look like", "where is X located", component layouts,
+    "diagram", "picture", "screen", "screenshot", "what does X look like", "where is X located",
+    software screens for a procedure (e.g. shutdown, startup, calibration screens), component layouts,
     procedure step illustrations, and how to read/interpret a test result (positive, negative,
     invalid). Covers the AU5812, AU680 and DXI800 IFUs plus the Alere hCG and Sure-Vue Mono
     test kit documents. Can be combined with search_knowledge_base for text instructions.
@@ -100,18 +125,7 @@ def search_figures(query: str) -> str:
     if not results:
         return "NO FIGURES FOUND for this query. Answer from the text documentation instead."
 
-    formatted = []
-    for i, r in enumerate(results, 1):
-        doc = (r.source or "").split("/")[-1]
-        page = f", Page: {r.page}" if r.page is not None else ""
-        label = f" ({r.figure_label})" if r.figure_label else ""
-        alt = (r.figure_label or r.caption.split(".")[0])[:80].replace("[", "").replace("]", "")
-        formatted.append(
-            f"Figure {i}{label} [{doc}{page}]\n"
-            f"Image markdown: ![{alt}]({r.image_url})\n"
-            f"Caption: {r.caption}"
-            + (f"\nVisible text: {r.visible_text}" if r.visible_text else "")
-        )
+    formatted = [_format_figure(i, r) for i, r in enumerate(results, 1)]
     return (
         "\n\n---\n\n".join(formatted)
         + "\n\nOnly include figures whose caption actually matches the question; ignore the rest."
