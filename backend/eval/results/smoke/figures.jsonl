@@ -1,0 +1,9 @@
+{"id": "f001", "mode": "caption", "rank": 1, "retrieved": ["5dbaf4dfaeb42475fd5e", "f1ab95159c6decf08d47", "199548c8e736e2dd216f"], "ms": 1850}
+{"id": "f001", "mode": "image", "rank": 1, "retrieved": ["f1ab95159c6decf08d47", "5dbaf4dfaeb42475fd5e"], "ms": 3134}
+{"id": "f001", "mode": "fused", "rank": 1, "retrieved": ["5dbaf4dfaeb42475fd5e", "f1ab95159c6decf08d47", "199548c8e736e2dd216f"], "ms": 1219}
+{"id": "f002", "mode": "caption", "rank": 1, "retrieved": ["e8296c469443df8fee71", "67516d335307909b1cb3", "612e71639d7d86d43126"], "ms": 970}
+{"id": "f002", "mode": "image", "rank": 1, "retrieved": ["e8296c469443df8fee71", "24ffd391a3c5b76433b4", "67516d335307909b1cb3"], "ms": 1314}
+{"id": "f002", "mode": "fused", "rank": 1, "retrieved": ["e8296c469443df8fee71", "67516d335307909b1cb3", "24ffd391a3c5b76433b4"], "ms": 1472}
+{"id": "f003", "mode": "caption", "rank": 1, "retrieved": ["b647e616986614b979a0", "2adf1e4597778523fefc", "8f4feb715092c1787df2"], "ms": 911}
+{"id": "f003", "mode": "image", "rank": 1, "retrieved": ["b647e616986614b979a0", "060278ecf295a33f0141", "8f13ce7eda02220f9bb0"], "ms": 1044}
+{"id": "f003", "mode": "fused", "rank": 1, "retrieved": ["b647e616986614b979a0", "2adf1e4597778523fefc", "8f4feb715092c1787df2"], "ms": 1266}

@@ -128,9 +128,11 @@ class FigureRetriever:
 
         docs = {}
         ranked = {}
+        filtered = {}
         for name, rows in hits.items():
             if source_filter:
                 rows = [r for r in rows if source_filter in (r.get("source") or "")] or rows
+            filtered[name] = rows
             ranked[name] = [r["figure_id"] for r in rows]
             for r in rows:
                 docs.setdefault(r["figure_id"], r)
@@ -138,8 +140,7 @@ class FigureRetriever:
         if mode == "fused":
             scores = rrf_fuse(ranked)
         else:
-            only = hits[mode]
-            scores = {r["figure_id"]: 1.0 - float(r.get("_distance", 1.0)) for r in only}
+            scores = {r["figure_id"]: 1.0 - float(r.get("_distance", 1.0)) for r in filtered[mode]}
 
         order = sorted(scores, key=lambda fid: -scores[fid])[:top_k]
         results = []

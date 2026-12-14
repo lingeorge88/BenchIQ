@@ -21,7 +21,7 @@ ALLOWED_MODELS = [
 ]
 if GEMINI_MODEL not in ALLOWED_MODELS:
     ALLOWED_MODELS.insert(0, GEMINI_MODEL)
-THINKING_LEVEL = os.environ.get("THINKING_LEVEL", "LOW")
+THINKING_LEVEL = os.environ.get("THINKING_LEVEL", "MEDIUM")  # MEDIUM: more reliable multi-part routing (text + figures)
 
 MODEL_INFO = {
     "gemini-3.5-flash-lite": {"label": "Balanced (default)", "price_note": "$0.30/$2.50 per 1M"},

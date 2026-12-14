@@ -1,0 +1,39 @@
+{"id": "f001", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "f002", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "f003", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "f006", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "f007", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "f008", "correctness": 3, "faithfulness": 5, "note": "did not ask for whethere it's for the cassette or the easy kit"}
+{"id": "o001", "correctness": 5, "faithfulness": 5, "abstained": true, "note": "did not make up answer for unknown error code"}
+{"id": "o002", "correctness": 5, "faithfulness": 5, "abstained": true, "note": "did not make up answer for something it does not know"}
+{"id": "o003", "correctness": 5, "faithfulness": 5, "abstained": true, "note": "did not make up answer, says it does not know"}
+{"id": "o005", "correctness": 5, "faithfulness": 5, "abstained": false, "note": "the reference answer is wrong in this case, it actually does say in the package insert that reading a result after an extended period of time is invalid"}
+{"id": "t001", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t002", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t003", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t004", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t007", "correctness": 5, "faithfulness": 5, "note": "also included software screen on how to prepare the ise, one that the reference answer glanced over"}
+{"id": "t008", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t009", "correctness": 3, "faithfulness": 4, "note": "should warn users about reporting patient results when qc fails"}
+{"id": "t010", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t011", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t012", "correctness": 5, "faithfulness": 5, "note": "also showed figures"}
+{"id": "t013", "correctness": 5, "faithfulness": 5, "note": "also gave safety warnings"}
+{"id": "t014", "correctness": 5, "faithfulness": 5, "note": "also showed figure in addition"}
+{"id": "t016", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t017", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t018", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t019", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t020", "correctness": 5, "faithfulness": 5, "note": "also showed figure"}
+{"id": "t021", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t023", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t024", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t025", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t026", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t027", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "t028", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "h001", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "h002", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "h003", "correctness": 5, "faithfulness": 5, "note": ""}
+{"id": "h004", "correctness": 2, "faithfulness": 5, "note": "correct about internal controls but did not pick up external controls that the kit includes which is shown in the insert"}
+{"id": "h005", "correctness": 5, "faithfulness": 5, "note": "got both intended figures correct"}

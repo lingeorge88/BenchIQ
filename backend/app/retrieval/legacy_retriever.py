@@ -214,6 +214,9 @@ def clear_collection():
     return deleted
 
 
+RETRIEVAL_MODES = ("dense", "bm25", "hybrid", "hybrid_rerank")
+RRF_K = 60
+
 ANALYZER_SOURCE_MAP = {
     "AU5812": "5812IFU",
     "AU680": "AU680-IFU",
@@ -233,22 +236,33 @@ def _filter_by_analyzer(docs: List[Document], analyzer: str) -> List[Document]:
 
 class LegacyRetriever(RetrievalProvider):
     def search(self, query: str, analyzer: str | None = None, top_k: int = 5,
-               query_embedding: List[float] | None = None) -> List[SearchResult]:
+               query_embedding: List[float] | None = None, mode: str = "hybrid_rerank") -> List[SearchResult]:
+        """mode (for the eval ablation; production uses the default):
+        dense         - Firestore vector search only
+        bm25          - keyword search only
+        hybrid        - dense + bm25 fused with reciprocal rank fusion, no reranker
+        hybrid_rerank - dense + bm25 candidates reranked by the Vertex semantic ranker (production)
+        """
+        if mode not in RETRIEVAL_MODES:
+            raise ValueError(f"unknown retrieval mode {mode}")
         import time as _time
         t0 = _time.time()
 
-        if query_embedding is None:
+        if query_embedding is None and mode != "bm25":
             query_embedding = embed_query(query)
         embed_ms = round((_time.time() - t0) * 1000)
 
         t1 = _time.time()
-        dense_docs = similarity_search(query_embedding, k=20)
+        dense_docs = similarity_search(query_embedding, k=20) if mode != "bm25" else []
         firestore_ms = round((_time.time() - t1) * 1000)
 
         try:
-            bm25_docs = _get_bm25().invoke(query)
+            bm25_docs = _get_bm25().invoke(query) if mode != "dense" else []
         except Exception:
             bm25_docs = []
+
+        if mode != "hybrid_rerank":
+            return self._search_without_rerank(mode, dense_docs, bm25_docs, analyzer, top_k)
 
         seen = set()
         merged = []
@@ -290,3 +304,33 @@ class LegacyRetriever(RetrievalProvider):
                 score=float(score),
             ))
         return results
+
+    @staticmethod
+    def _search_without_rerank(mode: str, dense_docs: List[Document], bm25_docs: List[Document],
+                               analyzer: str | None, top_k: int) -> List[SearchResult]:
+        if analyzer:
+            dense_docs = _filter_by_analyzer(dense_docs, analyzer)
+            bm25_docs = _filter_by_analyzer(bm25_docs, analyzer)
+        lists = {"dense": dense_docs, "bm25": bm25_docs}
+        if mode != "hybrid":
+            ranked = [(1.0 / (RRF_K + i), d) for i, d in enumerate(lists[mode], 1)]
+        else:
+            by_key: dict[str, Document] = {}
+            ranked_keys: dict[str, List[str]] = {}
+            for name, docs in lists.items():
+                ranked_keys[name] = []
+                for d in docs:
+                    key = d.page_content[:100]
+                    by_key.setdefault(key, d)
+                    if key not in ranked_keys[name]:
+                        ranked_keys[name].append(key)
+            scores: dict[str, float] = {}
+            for keys in ranked_keys.values():
+                for rank, key in enumerate(keys, 1):
+                    scores[key] = scores.get(key, 0.0) + 1.0 / (RRF_K + rank)
+            ranked = sorted(((sc, by_key[k]) for k, sc in scores.items()), key=lambda x: -x[0])
+        return [
+            SearchResult(text=d.page_content, source=d.metadata.get("source", ""),
+                         page=d.metadata.get("page"), score=float(sc))
+            for sc, d in ranked[:top_k]
+        ]

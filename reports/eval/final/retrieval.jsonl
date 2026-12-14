@@ -1,0 +1,104 @@
+{"id": "t001", "mode": "dense", "rank": 1, "retrieved": ["5812IFU.pdf:428", "5812IFU.pdf:430", "5812IFU.pdf:429", "5812IFU.pdf:428", "5812IFU.pdf:427"], "ms": 902}
+{"id": "t001", "mode": "bm25", "rank": null, "retrieved": ["5812IFU.pdf:407", "5812IFU.pdf:410", "5812IFU.pdf:413", "5812IFU.pdf:180", "5812IFU.pdf:387"], "ms": 97}
+{"id": "t001", "mode": "hybrid", "rank": 2, "retrieved": ["5812IFU.pdf:410", "5812IFU.pdf:428", "5812IFU.pdf:407", "5812IFU.pdf:430", "5812IFU.pdf:429"], "ms": 815}
+{"id": "t001", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["5812IFU.pdf:428", "5812IFU.pdf:413", "5812IFU.pdf:419", "5812IFU.pdf:410", "5812IFU.pdf:407"], "ms": 1505}
+{"id": "t002", "mode": "dense", "rank": 5, "retrieved": ["5812IFU.pdf:246", "AU680-IFU.pdf:223", "AU680-IFU.pdf:226", "5812IFU.pdf:246", "5812IFU.pdf:250"], "ms": 773}
+{"id": "t002", "mode": "bm25", "rank": 1, "retrieved": ["5812IFU.pdf:250", "AU680-IFU.pdf:226", "DXI800IFU.pdf:48", "AU680-IFU.pdf:218", "DXI800IFU.pdf:48"], "ms": 3}
+{"id": "t002", "mode": "hybrid", "rank": 2, "retrieved": ["AU680-IFU.pdf:226", "5812IFU.pdf:250", "5812IFU.pdf:246", "AU680-IFU.pdf:223", "AU680-IFU.pdf:218"], "ms": 837}
+{"id": "t002", "mode": "hybrid_rerank", "rank": null, "retrieved": ["5812IFU.pdf:247", "AU680-IFU.pdf:226", "AU680-IFU.pdf:218", "AU680-IFU.pdf:223", "AU680-IFU.pdf:224"], "ms": 1058}
+{"id": "t003", "mode": "dense", "rank": 1, "retrieved": ["5812IFU.pdf:413", "5812IFU.pdf:450", "AU680-IFU.pdf:396", "5812IFU.pdf:413", "5812IFU.pdf:125"], "ms": 823}
+{"id": "t003", "mode": "bm25", "rank": null, "retrieved": ["5812IFU.pdf:417", "5812IFU.pdf:108", "5812IFU.pdf:195", "AU680-IFU.pdf:181", "5812IFU.pdf:463"], "ms": 4}
+{"id": "t003", "mode": "hybrid", "rank": 1, "retrieved": ["5812IFU.pdf:413", "5812IFU.pdf:417", "5812IFU.pdf:450", "5812IFU.pdf:108", "5812IFU.pdf:413"], "ms": 755}
+{"id": "t003", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["5812IFU.pdf:413", "AU680-IFU.pdf:398", "5812IFU.pdf:413", "5812IFU.pdf:125", "5812IFU.pdf:452"], "ms": 924}
+{"id": "t004", "mode": "dense", "rank": 1, "retrieved": ["5812IFU.pdf:296", "AU680-IFU.pdf:272", "5812IFU.pdf:299", "AU680-IFU.pdf:281", "AU680-IFU.pdf:56"], "ms": 800}
+{"id": "t004", "mode": "bm25", "rank": null, "retrieved": ["5812IFU.pdf:453", "AU680-IFU.pdf:181", "AU680-IFU.pdf:178", "5812IFU.pdf:191", "5812IFU.pdf:466"], "ms": 5}
+{"id": "t004", "mode": "hybrid", "rank": 3, "retrieved": ["5812IFU.pdf:312", "5812IFU.pdf:230", "5812IFU.pdf:296", "5812IFU.pdf:453", "AU680-IFU.pdf:272"], "ms": 702}
+{"id": "t004", "mode": "hybrid_rerank", "rank": 2, "retrieved": ["AU680-IFU.pdf:272", "5812IFU.pdf:296", "AU680-IFU.pdf:260", "5812IFU.pdf:230", "5812IFU.pdf:309"], "ms": 907}
+{"id": "t007", "mode": "dense", "rank": 4, "retrieved": ["5812IFU.pdf:365", "5812IFU.pdf:386", "AU680-IFU.pdf:340", "5812IFU.pdf:399", "5812IFU.pdf:362"], "ms": 1718}
+{"id": "t007", "mode": "bm25", "rank": null, "retrieved": ["DXI800IFU.pdf:57", "DXI800IFU.pdf:22", "AU680-IFU.pdf:333", "5812IFU.pdf:381", "5812IFU.pdf:373"], "ms": 3}
+{"id": "t007", "mode": "hybrid", "rank": 3, "retrieved": ["5812IFU.pdf:381", "AU680-IFU.pdf:333", "5812IFU.pdf:399", "AU680-IFU.pdf:346", "5812IFU.pdf:365"], "ms": 723}
+{"id": "t007", "mode": "hybrid_rerank", "rank": null, "retrieved": ["AU680-IFU.pdf:329", "AU680-IFU.pdf:333", "5812IFU.pdf:365", "5812IFU.pdf:391", "5812IFU.pdf:381"], "ms": 933}
+{"id": "t008", "mode": "dense", "rank": null, "retrieved": ["5812IFU.pdf:98", "AU680-IFU.pdf:87", "AU680-IFU.pdf:393", "5812IFU.pdf:416", "AU680-IFU.pdf:363"], "ms": 1022}
+{"id": "t008", "mode": "bm25", "rank": null, "retrieved": ["DXI800IFU.pdf:21", "DXI800IFU.pdf:25", "AU680-IFU.pdf:55", "5812IFU.pdf:434", "DXI800IFU.pdf:22"], "ms": 4}
+{"id": "t008", "mode": "hybrid", "rank": null, "retrieved": ["AU680-IFU.pdf:388", "5812IFU.pdf:98", "DXI800IFU.pdf:21", "AU680-IFU.pdf:87", "DXI800IFU.pdf:25"], "ms": 753}
+{"id": "t008", "mode": "hybrid_rerank", "rank": null, "retrieved": ["5812IFU.pdf:158", "5812IFU.pdf:447", "AU680-IFU.pdf:55", "AU680-IFU.pdf:393", "AU680-IFU.pdf:154"], "ms": 914}
+{"id": "t009", "mode": "dense", "rank": 1, "retrieved": ["5812IFU.pdf:429", "5812IFU.pdf:429", "5812IFU.pdf:428", "5812IFU.pdf:430", "5812IFU.pdf:428"], "ms": 825}
+{"id": "t009", "mode": "bm25", "rank": 5, "retrieved": ["5812IFU.pdf:410", "5812IFU.pdf:407", "5812IFU.pdf:427", "5812IFU.pdf:428", "5812IFU.pdf:429"], "ms": 5}
+{"id": "t009", "mode": "hybrid", "rank": 1, "retrieved": ["5812IFU.pdf:429", "5812IFU.pdf:428", "5812IFU.pdf:429", "5812IFU.pdf:410", "5812IFU.pdf:427"], "ms": 729}
+{"id": "t009", "mode": "hybrid_rerank", "rank": 2, "retrieved": ["5812IFU.pdf:427", "5812IFU.pdf:429", "5812IFU.pdf:427", "5812IFU.pdf:428", "5812IFU.pdf:428"], "ms": 955}
+{"id": "t010", "mode": "dense", "rank": null, "retrieved": ["AU680-IFU.pdf:315", "AU680-IFU.pdf:317", "AU680-IFU.pdf:316", "AU680-IFU.pdf:78", "AU680-IFU.pdf:332"], "ms": 758}
+{"id": "t010", "mode": "bm25", "rank": null, "retrieved": ["AU680-IFU.pdf:14", "AU680-IFU.pdf:181", "AU680-IFU.pdf:11", "AU680-IFU.pdf:175", "AU680-IFU.pdf:382"], "ms": 4}
+{"id": "t010", "mode": "hybrid", "rank": null, "retrieved": ["AU680-IFU.pdf:315", "AU680-IFU.pdf:14", "AU680-IFU.pdf:317", "AU680-IFU.pdf:181", "AU680-IFU.pdf:316"], "ms": 708}
+{"id": "t010", "mode": "hybrid_rerank", "rank": null, "retrieved": ["AU680-IFU.pdf:332", "AU680-IFU.pdf:316", "AU680-IFU.pdf:382", "AU680-IFU.pdf:78", "AU680-IFU.pdf:315"], "ms": 985}
+{"id": "t011", "mode": "dense", "rank": 1, "retrieved": ["AU680-IFU.pdf:360", "AU680-IFU.pdf:361", "AU680-IFU.pdf:378", "AU680-IFU.pdf:374", "AU680-IFU.pdf:378"], "ms": 945}
+{"id": "t011", "mode": "bm25", "rank": null, "retrieved": ["AU680-IFU.pdf:356", "AU680-IFU.pdf:367", "AU680-IFU.pdf:366", "AU680-IFU.pdf:380", "AU680-IFU.pdf:47"], "ms": 4}
+{"id": "t011", "mode": "hybrid", "rank": 1, "retrieved": ["AU680-IFU.pdf:360", "AU680-IFU.pdf:356", "AU680-IFU.pdf:361", "AU680-IFU.pdf:367", "AU680-IFU.pdf:378"], "ms": 790}
+{"id": "t011", "mode": "hybrid_rerank", "rank": null, "retrieved": ["AU680-IFU.pdf:378", "AU680-IFU.pdf:377", "AU680-IFU.pdf:370", "AU680-IFU.pdf:359", "AU680-IFU.pdf:378"], "ms": 847}
+{"id": "t012", "mode": "dense", "rank": null, "retrieved": ["AU680-IFU.pdf:212", "AU680-IFU.pdf:217", "AU680-IFU.pdf:67", "AU680-IFU.pdf:213", "AU680-IFU.pdf:68"], "ms": 718}
+{"id": "t012", "mode": "bm25", "rank": null, "retrieved": ["AU680-IFU.pdf:45", "AU680-IFU.pdf:383", "AU680-IFU.pdf:212", "AU680-IFU.pdf:67", "AU680-IFU.pdf:423"], "ms": 4}
+{"id": "t012", "mode": "hybrid", "rank": null, "retrieved": ["AU680-IFU.pdf:212", "AU680-IFU.pdf:213", "AU680-IFU.pdf:170", "AU680-IFU.pdf:45", "AU680-IFU.pdf:217"], "ms": 713}
+{"id": "t012", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["AU680-IFU.pdf:214", "AU680-IFU.pdf:69", "AU680-IFU.pdf:213", "AU680-IFU.pdf:45", "AU680-IFU.pdf:212"], "ms": 882}
+{"id": "t013", "mode": "dense", "rank": 1, "retrieved": ["AU680-IFU.pdf:223", "AU680-IFU.pdf:225", "AU680-IFU.pdf:217", "AU680-IFU.pdf:224", "AU680-IFU.pdf:224"], "ms": 953}
+{"id": "t013", "mode": "bm25", "rank": 1, "retrieved": ["AU680-IFU.pdf:223", "AU680-IFU.pdf:226", "AU680-IFU.pdf:224", "AU680-IFU.pdf:359", "AU680-IFU.pdf:225"], "ms": 4}
+{"id": "t013", "mode": "hybrid", "rank": 1, "retrieved": ["AU680-IFU.pdf:223", "AU680-IFU.pdf:225", "AU680-IFU.pdf:224", "AU680-IFU.pdf:226", "AU680-IFU.pdf:224"], "ms": 750}
+{"id": "t013", "mode": "hybrid_rerank", "rank": 2, "retrieved": ["AU680-IFU.pdf:224", "AU680-IFU.pdf:223", "AU680-IFU.pdf:225", "AU680-IFU.pdf:224", "AU680-IFU.pdf:217"], "ms": 894}
+{"id": "t014", "mode": "dense", "rank": 2, "retrieved": ["AU680-IFU.pdf:207", "AU680-IFU.pdf:208", "AU680-IFU.pdf:274", "AU680-IFU.pdf:397", "AU680-IFU.pdf:207"], "ms": 856}
+{"id": "t014", "mode": "bm25", "rank": 1, "retrieved": ["AU680-IFU.pdf:208", "AU680-IFU.pdf:62", "AU680-IFU.pdf:274", "AU680-IFU.pdf:207", "AU680-IFU.pdf:270"], "ms": 4}
+{"id": "t014", "mode": "hybrid", "rank": 1, "retrieved": ["AU680-IFU.pdf:208", "AU680-IFU.pdf:274", "AU680-IFU.pdf:207", "AU680-IFU.pdf:62", "AU680-IFU.pdf:207"], "ms": 770}
+{"id": "t014", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["AU680-IFU.pdf:208", "AU680-IFU.pdf:279", "AU680-IFU.pdf:270", "AU680-IFU.pdf:277", "AU680-IFU.pdf:282"], "ms": 945}
+{"id": "t016", "mode": "dense", "rank": 2, "retrieved": ["AU680-IFU.pdf:137", "AU680-IFU.pdf:136", "AU680-IFU.pdf:154", "AU680-IFU.pdf:136", "AU680-IFU.pdf:139"], "ms": 792}
+{"id": "t016", "mode": "bm25", "rank": null, "retrieved": ["AU680-IFU.pdf:141", "AU680-IFU.pdf:130", "AU680-IFU.pdf:388", "AU680-IFU.pdf:102", "AU680-IFU.pdf:387"], "ms": 5}
+{"id": "t016", "mode": "hybrid", "rank": 3, "retrieved": ["AU680-IFU.pdf:141", "AU680-IFU.pdf:139", "AU680-IFU.pdf:136", "AU680-IFU.pdf:102", "AU680-IFU.pdf:139"], "ms": 738}
+{"id": "t016", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["AU680-IFU.pdf:136", "AU680-IFU.pdf:145", "AU680-IFU.pdf:136", "AU680-IFU.pdf:139", "AU680-IFU.pdf:139"], "ms": 894}
+{"id": "t017", "mode": "dense", "rank": 3, "retrieved": ["AU680-IFU.pdf:180", "AU680-IFU.pdf:179", "AU680-IFU.pdf:56", "AU680-IFU.pdf:409", "AU680-IFU.pdf:179"], "ms": 791}
+{"id": "t017", "mode": "bm25", "rank": 1, "retrieved": ["AU680-IFU.pdf:56", "AU680-IFU.pdf:56", "AU680-IFU.pdf:14", "AU680-IFU.pdf:178", "AU680-IFU.pdf:409"], "ms": 4}
+{"id": "t017", "mode": "hybrid", "rank": 1, "retrieved": ["AU680-IFU.pdf:56", "AU680-IFU.pdf:409", "AU680-IFU.pdf:179", "AU680-IFU.pdf:56", "AU680-IFU.pdf:178"], "ms": 713}
+{"id": "t017", "mode": "hybrid_rerank", "rank": 3, "retrieved": ["AU680-IFU.pdf:409", "AU680-IFU.pdf:180", "AU680-IFU.pdf:56", "AU680-IFU.pdf:180", "AU680-IFU.pdf:409"], "ms": 935}
+{"id": "t018", "mode": "dense", "rank": 1, "retrieved": ["5812IFU.pdf:253", "AU680-IFU.pdf:228", "5812IFU.pdf:250", "AU680-IFU.pdf:226", "5812IFU.pdf:253"], "ms": 776}
+{"id": "t018", "mode": "bm25", "rank": null, "retrieved": ["AU680-IFU.pdf:354", "5812IFU.pdf:406", "DXI800IFU.pdf:39", "DXI800IFU.pdf:57", "AU680-IFU.pdf:189"], "ms": 5}
+{"id": "t018", "mode": "hybrid", "rank": 1, "retrieved": ["5812IFU.pdf:253", "AU680-IFU.pdf:354", "AU680-IFU.pdf:228", "DXI800IFU.pdf:39", "5812IFU.pdf:250"], "ms": 721}
+{"id": "t018", "mode": "hybrid_rerank", "rank": null, "retrieved": ["5812IFU.pdf:332", "AU680-IFU.pdf:299", "AU680-IFU.pdf:367", "AU680-IFU.pdf:228", "5812IFU.pdf:419"], "ms": 960}
+{"id": "t019", "mode": "dense", "rank": 1, "retrieved": ["DXI800IFU.pdf:26", "DXI800IFU.pdf:25", "DXI800IFU.pdf:29", "DXI800IFU.pdf:21", "DXI800IFU.pdf:27"], "ms": 803}
+{"id": "t019", "mode": "bm25", "rank": null, "retrieved": ["DXI800IFU.pdf:20", "DXI800IFU.pdf:1", "DXI800IFU.pdf:25", "DXI800IFU.pdf:15", "DXI800IFU.pdf:19"], "ms": 4}
+{"id": "t019", "mode": "hybrid", "rank": 2, "retrieved": ["DXI800IFU.pdf:25", "DXI800IFU.pdf:26", "DXI800IFU.pdf:19", "DXI800IFU.pdf:27", "DXI800IFU.pdf:24"], "ms": 797}
+{"id": "t019", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["DXI800IFU.pdf:26", "DXI800IFU.pdf:29", "DXI800IFU.pdf:22", "DXI800IFU.pdf:18", "DXI800IFU.pdf:19"], "ms": 963}
+{"id": "t020", "mode": "dense", "rank": 1, "retrieved": ["DXI800IFU.pdf:50", "DXI800IFU.pdf:52", "DXI800IFU.pdf:50", "DXI800IFU.pdf:48", "DXI800IFU.pdf:62"], "ms": 800}
+{"id": "t020", "mode": "bm25", "rank": 1, "retrieved": ["DXI800IFU.pdf:50", "DXI800IFU.pdf:48", "DXI800IFU.pdf:80", "DXI800IFU.pdf:48", "DXI800IFU.pdf:52"], "ms": 5}
+{"id": "t020", "mode": "hybrid", "rank": 1, "retrieved": ["DXI800IFU.pdf:50", "DXI800IFU.pdf:48", "DXI800IFU.pdf:52", "DXI800IFU.pdf:80", "DXI800IFU.pdf:48"], "ms": 734}
+{"id": "t020", "mode": "hybrid_rerank", "rank": 4, "retrieved": ["DXI800IFU.pdf:29", "DXI800IFU.pdf:49", "DXI800IFU.pdf:48", "DXI800IFU.pdf:50", "DXI800IFU.pdf:50"], "ms": 927}
+{"id": "t021", "mode": "dense", "rank": 2, "retrieved": ["DXI800IFU.pdf:28", "DXI800IFU.pdf:12", "DXI800IFU.pdf:48"], "ms": 736}
+{"id": "t021", "mode": "bm25", "rank": 1, "retrieved": ["DXI800IFU.pdf:48", "DXI800IFU.pdf:10", "DXI800IFU.pdf:74", "DXI800IFU.pdf:75", "DXI800IFU.pdf:20"], "ms": 5}
+{"id": "t021", "mode": "hybrid", "rank": 1, "retrieved": ["DXI800IFU.pdf:48", "DXI800IFU.pdf:28", "DXI800IFU.pdf:12", "DXI800IFU.pdf:10", "DXI800IFU.pdf:74"], "ms": 718}
+{"id": "t021", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["DXI800IFU.pdf:12", "DXI800IFU.pdf:28", "DXI800IFU.pdf:48", "DXI800IFU.pdf:10", "DXI800IFU.pdf:74"], "ms": 854}
+{"id": "t023", "mode": "dense", "rank": 1, "retrieved": ["DXI800IFU.pdf:70", "DXI800IFU.pdf:73", "DXI800IFU.pdf:66", "DXI800IFU.pdf:72", "DXI800IFU.pdf:69"], "ms": 777}
+{"id": "t023", "mode": "bm25", "rank": null, "retrieved": ["DXI800IFU.pdf:48", "DXI800IFU.pdf:13", "DXI800IFU.pdf:81", "DXI800IFU.pdf:48", "DXI800IFU.pdf:19"], "ms": 3}
+{"id": "t023", "mode": "hybrid", "rank": 1, "retrieved": ["DXI800IFU.pdf:70", "DXI800IFU.pdf:72", "DXI800IFU.pdf:71", "DXI800IFU.pdf:48", "DXI800IFU.pdf:73"], "ms": 736}
+{"id": "t023", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["DXI800IFU.pdf:70", "DXI800IFU.pdf:72", "DXI800IFU.pdf:68", "DXI800IFU.pdf:66", "DXI800IFU.pdf:22"], "ms": 1017}
+{"id": "t024", "mode": "dense", "rank": 1, "retrieved": ["AU680-IFU.pdf:276", "AU680-IFU.pdf:207", "AU680-IFU.pdf:118", "AU680-IFU.pdf:276", "AU680-IFU.pdf:61"], "ms": 1103}
+{"id": "t024", "mode": "bm25", "rank": 2, "retrieved": ["AU680-IFU.pdf:401", "AU680-IFU.pdf:276", "AU680-IFU.pdf:104", "AU680-IFU.pdf:399", "AU680-IFU.pdf:276"], "ms": 3}
+{"id": "t024", "mode": "hybrid", "rank": 1, "retrieved": ["AU680-IFU.pdf:276", "AU680-IFU.pdf:276", "AU680-IFU.pdf:401", "AU680-IFU.pdf:207", "AU680-IFU.pdf:118"], "ms": 710}
+{"id": "t024", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["AU680-IFU.pdf:276", "AU680-IFU.pdf:276", "AU680-IFU.pdf:207", "AU680-IFU.pdf:61", "AU680-IFU.pdf:397"], "ms": 889}
+{"id": "t025", "mode": "dense", "rank": null, "retrieved": ["AU680-IFU.pdf:97", "AU680-IFU.pdf:61", "AU680-IFU.pdf:109", "AU680-IFU.pdf:58", "AU680-IFU.pdf:94"], "ms": 859}
+{"id": "t025", "mode": "bm25", "rank": null, "retrieved": ["AU680-IFU.pdf:101", "AU680-IFU.pdf:304", "AU680-IFU.pdf:140", "AU680-IFU.pdf:83", "AU680-IFU.pdf:358"], "ms": 4}
+{"id": "t025", "mode": "hybrid", "rank": null, "retrieved": ["AU680-IFU.pdf:101", "AU680-IFU.pdf:97", "AU680-IFU.pdf:61", "AU680-IFU.pdf:304", "AU680-IFU.pdf:109"], "ms": 717}
+{"id": "t025", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["AU680-IFU.pdf:99", "AU680-IFU.pdf:101", "AU680-IFU.pdf:58", "AU680-IFU.pdf:97", "AU680-IFU.pdf:109"], "ms": 1202}
+{"id": "t026", "mode": "dense", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:0", "hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:1"], "ms": 776}
+{"id": "t026", "mode": "bm25", "rank": null, "retrieved": ["5812IFU.pdf:127", "mono_Test.pdf:1", "5812IFU.pdf:152", "AU680-IFU.pdf:120", "AU680-IFU.pdf:140"], "ms": 3}
+{"id": "t026", "mode": "hybrid", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:0", "5812IFU.pdf:127", "hCG_kit_Test.pdf:2", "mono_Test.pdf:1", "hCG_kit_Test.pdf:1"], "ms": 824}
+{"id": "t026", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:0", "hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:1"], "ms": 941}
+{"id": "t027", "mode": "dense", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:1", "hCG_kit_Test.pdf:0"], "ms": 766}
+{"id": "t027", "mode": "bm25", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:0", "hCG_kit_Test.pdf:1"], "ms": 5}
+{"id": "t027", "mode": "hybrid", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:1", "hCG_kit_Test.pdf:0"], "ms": 762}
+{"id": "t027", "mode": "hybrid_rerank", "rank": 2, "retrieved": ["hCG_kit_Test.pdf:1", "hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:0"], "ms": 828}
+{"id": "t028", "mode": "dense", "rank": 1, "retrieved": ["mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:1", "mono_Test.pdf:1"], "ms": 736}
+{"id": "t028", "mode": "bm25", "rank": 1, "retrieved": ["mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:1"], "ms": 5}
+{"id": "t028", "mode": "hybrid", "rank": 1, "retrieved": ["mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:1"], "ms": 828}
+{"id": "t028", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:1", "mono_Test.pdf:0"], "ms": 907}
+{"id": "h003", "mode": "dense", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:1", "hCG_kit_Test.pdf:0"], "ms": 800}
+{"id": "h003", "mode": "bm25", "rank": null, "retrieved": ["DXI800IFU.pdf:80", "DXI800IFU.pdf:57", "DXI800IFU.pdf:66", "DXI800IFU.pdf:29", "DXI800IFU.pdf:67"], "ms": 4}
+{"id": "h003", "mode": "hybrid", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:2", "DXI800IFU.pdf:80", "hCG_kit_Test.pdf:1", "DXI800IFU.pdf:57", "hCG_kit_Test.pdf:0"], "ms": 784}
+{"id": "h003", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["hCG_kit_Test.pdf:1", "hCG_kit_Test.pdf:2", "hCG_kit_Test.pdf:0"], "ms": 870}
+{"id": "h004", "mode": "dense", "rank": 1, "retrieved": ["mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:0"], "ms": 750}
+{"id": "h004", "mode": "bm25", "rank": null, "retrieved": ["mono_Test.pdf:0"], "ms": 4}
+{"id": "h004", "mode": "hybrid", "rank": 2, "retrieved": ["mono_Test.pdf:0", "mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:0"], "ms": 739}
+{"id": "h004", "mode": "hybrid_rerank", "rank": 1, "retrieved": ["mono_Test.pdf:1", "mono_Test.pdf:1", "mono_Test.pdf:0", "mono_Test.pdf:1", "mono_Test.pdf:0"], "ms": 912}

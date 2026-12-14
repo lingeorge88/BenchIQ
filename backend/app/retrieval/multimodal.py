@@ -6,6 +6,8 @@ search figures by *pixels* with a text query, independently of the Gemini-writte
 """
 from typing import List
 import logging
+import threading
+import time
 import warnings
 
 from app import config
@@ -13,11 +15,16 @@ from app import config
 logger = logging.getLogger("medical_chat")
 
 _model = None
+_model_lock = threading.Lock()
 
 
 def _get_model():
     global _model
-    if _model is None:
+    if _model is not None:
+        return _model
+    with _model_lock:
+        if _model is not None:
+            return _model
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")  # vertexai SDK emits deprecation notices on import
             import vertexai
@@ -26,6 +33,17 @@ def _get_model():
             vertexai.init(project=config.GOOGLE_CLOUD_PROJECT, location=config.MULTIMODAL_EMBEDDING_LOCATION)
             _model = MultiModalEmbeddingModel.from_pretrained(config.MULTIMODAL_EMBEDDING_MODEL)
     return _model
+
+
+def warm_up() -> None:
+    """Load the SDK/model and make one tiny embedding call so the first user figure search
+    doesn't pay the cold start (observed 8-27 s on a fresh Cloud Run instance)."""
+    start = time.time()
+    try:
+        embed_text_multimodal("analyzer")
+        logger.info(f"multimodal embedding warm-up done in {int((time.time() - start) * 1000)} ms")
+    except Exception as e:  # never block startup on this
+        logger.warning(f"multimodal embedding warm-up failed: {e}")
 
 
 def embed_image(image_bytes: bytes) -> List[float]:

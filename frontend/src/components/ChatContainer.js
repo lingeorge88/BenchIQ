@@ -380,7 +380,7 @@ function settle(request, error, text = '') {
 
 function welcomeMessage() {
   return {
-    text: "Hello! I'm BenchIQ, your lab assistant. I can help with questions about the AU5812, AU680, and DXI800 analyzers — maintenance, calibration, troubleshooting, reagents, and more. I can also search the web for general lab topics.",
+    text: "Hello! I'm BenchIQ, your lab assistant. I can help with questions about the AU5812, AU680, and DXI800 analyzers and the Alere hCG and Sure-Vue Mono test kits — maintenance, calibration, troubleshooting, reagents, reading results, and more. I can show relevant figures and screens from the manuals, and search the web for general lab topics.",
     time: formatTime(),
     sender: 'bot',
   };

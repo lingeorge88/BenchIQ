@@ -7,6 +7,7 @@ from app.agent.agent import build_agent, root_agent
 from app.sessions.service import create_session_service
 from app.api import chat, health, stt, tts
 from app import config
+import asyncio
 import logging
 import os
 
@@ -28,6 +29,12 @@ async def lifespan(app: FastAPI):
         for m in config.ALLOWED_MODELS
     }
     chat.init(runners, session_service)
+    # Pay the multimodal-embedding cold start during startup, not on the first figure question.
+    try:
+        from app.retrieval.multimodal import warm_up
+        await asyncio.wait_for(asyncio.to_thread(warm_up), timeout=30)
+    except asyncio.TimeoutError:
+        logging.getLogger("medical_chat").warning("multimodal embedding warm-up timed out; continuing")
     print(f"ADK agent ready (env={config.ENVIRONMENT}, models={list(runners)})")
     yield
 

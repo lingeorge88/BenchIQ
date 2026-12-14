@@ -14,3 +14,7 @@ frontend/node_modules/
 .adk/
 JD*.txt
 resources/
+
+# Eval data and results are not needed at runtime
+backend/eval/data/
+backend/eval/results/

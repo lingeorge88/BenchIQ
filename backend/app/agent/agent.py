@@ -21,7 +21,8 @@ def search_knowledge_base(query: str) -> str:
     Use this tool when the user asks about specific medical laboratory analyzers,
     their procedures, specifications, maintenance, calibration, reagents, or
     troubleshooting. This searches the embedded IFU (Instructions for Use)
-    documents for the AU5812, AU680, and DXI800 analyzers.
+    documents for the AU5812, AU680, and DXI800 analyzers and the Alere hCG and
+    Sure-Vue Mono point-of-care test kits.
 
     Args:
         query: The search query about medical lab analyzer documentation.

@@ -1,0 +1,27 @@
+{"id": "f001", "mode": "caption", "rank": 1, "retrieved": ["5dbaf4dfaeb42475fd5e", "f1ab95159c6decf08d47", "199548c8e736e2dd216f"], "ms": 883}
+{"id": "f001", "mode": "image", "rank": 1, "retrieved": ["f1ab95159c6decf08d47", "5dbaf4dfaeb42475fd5e"], "ms": 2892}
+{"id": "f001", "mode": "fused", "rank": 1, "retrieved": ["5dbaf4dfaeb42475fd5e", "f1ab95159c6decf08d47", "199548c8e736e2dd216f"], "ms": 1229}
+{"id": "f002", "mode": "caption", "rank": 1, "retrieved": ["e8296c469443df8fee71", "67516d335307909b1cb3", "612e71639d7d86d43126"], "ms": 777}
+{"id": "f002", "mode": "image", "rank": 1, "retrieved": ["e8296c469443df8fee71", "24ffd391a3c5b76433b4", "67516d335307909b1cb3"], "ms": 1171}
+{"id": "f002", "mode": "fused", "rank": 1, "retrieved": ["e8296c469443df8fee71", "67516d335307909b1cb3", "24ffd391a3c5b76433b4"], "ms": 1204}
+{"id": "f003", "mode": "caption", "rank": 1, "retrieved": ["b647e616986614b979a0", "2adf1e4597778523fefc", "8f4feb715092c1787df2"], "ms": 807}
+{"id": "f003", "mode": "image", "rank": 1, "retrieved": ["b647e616986614b979a0", "060278ecf295a33f0141", "8f13ce7eda02220f9bb0"], "ms": 994}
+{"id": "f003", "mode": "fused", "rank": 1, "retrieved": ["b647e616986614b979a0", "2adf1e4597778523fefc", "8f4feb715092c1787df2"], "ms": 1163}
+{"id": "f006", "mode": "caption", "rank": 1, "retrieved": ["e54dc2def6fd66630f1e", "597cae1fa6086efe13b9", "bb50719e4b86daac3a9e"], "ms": 848}
+{"id": "f006", "mode": "image", "rank": null, "retrieved": ["8cf3911d9f61971e6606", "6ff748d96c03a7b62eb6"], "ms": 1355}
+{"id": "f006", "mode": "fused", "rank": 1, "retrieved": ["e54dc2def6fd66630f1e", "8cf3911d9f61971e6606", "597cae1fa6086efe13b9"], "ms": 1192}
+{"id": "f007", "mode": "caption", "rank": 1, "retrieved": ["8c945365096507ad2096", "0ff427d629dc77aa59e5", "bcf28e8383c954c857af"], "ms": 963}
+{"id": "f007", "mode": "image", "rank": null, "retrieved": ["3af38634392df10e06cb", "132d21437e425f0713ec", "6d4e167637d11d844f03"], "ms": 1376}
+{"id": "f007", "mode": "fused", "rank": 1, "retrieved": ["8c945365096507ad2096", "3af38634392df10e06cb", "0ff427d629dc77aa59e5"], "ms": 1053}
+{"id": "f008", "mode": "caption", "rank": 1, "retrieved": ["d7d54c59f291db762981", "da15bdbc74ecf04fe582", "7b7c282635bac29960be"], "ms": 856}
+{"id": "f008", "mode": "image", "rank": 1, "retrieved": ["d7d54c59f291db762981", "da15bdbc74ecf04fe582", "7b7c282635bac29960be"], "ms": 1129}
+{"id": "f008", "mode": "fused", "rank": 1, "retrieved": ["d7d54c59f291db762981", "da15bdbc74ecf04fe582", "7b7c282635bac29960be"], "ms": 1040}
+{"id": "h001", "mode": "caption", "rank": null, "retrieved": ["aef0d2961a39141ae34c", "e1b4f414be6a5cceffaf", "91ab29ab3e42e244d21f"], "ms": 863}
+{"id": "h001", "mode": "image", "rank": null, "retrieved": ["f7a30ff7fb79743d768a", "2e4d4c53d43425fb53d7", "abd2c423bf24ed1d4d35"], "ms": 1358}
+{"id": "h001", "mode": "fused", "rank": null, "retrieved": ["aef0d2961a39141ae34c", "f7a30ff7fb79743d768a", "e1b4f414be6a5cceffaf"], "ms": 988}
+{"id": "h002", "mode": "caption", "rank": 3, "retrieved": ["61e077d4e39e536aaa22", "33d1986b11778416dfea", "8bf464effc9ff83bcea2"], "ms": 848}
+{"id": "h002", "mode": "image", "rank": null, "retrieved": ["f92b74e4f8a096c5c512", "004fd5805264da0c0757", "8086280857db93fbf2b1"], "ms": 1026}
+{"id": "h002", "mode": "fused", "rank": null, "retrieved": ["61e077d4e39e536aaa22", "f92b74e4f8a096c5c512", "33d1986b11778416dfea"], "ms": 1066}
+{"id": "h005", "mode": "caption", "rank": 2, "retrieved": ["aef6cf03474ff28dc9c8", "8507ddbc5b1b66ce164e", "0374a3c1299ee503b9a9"], "ms": 811}
+{"id": "h005", "mode": "image", "rank": 1, "retrieved": ["8507ddbc5b1b66ce164e", "0374a3c1299ee503b9a9", "aef6cf03474ff28dc9c8"], "ms": 1109}
+{"id": "h005", "mode": "fused", "rank": 1, "retrieved": ["8507ddbc5b1b66ce164e", "aef6cf03474ff28dc9c8", "0374a3c1299ee503b9a9"], "ms": 1015}
