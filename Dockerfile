@@ -7,7 +7,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ ./backend/
 COPY frontend/build/ ./frontend/build/
-COPY data/ ./data/
+# data/ (source PDFs) is only read by offline ingestion scripts, so it stays out of the image.
+# backend/static/figures/ and backend/bm25_cache.pkl ship via COPY backend/ above.
 
 RUN adduser --disabled-password --no-create-home --gecos "" appuser \
     && chown -R appuser:appuser /app
