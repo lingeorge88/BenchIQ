@@ -156,7 +156,7 @@ Create `.env` in the repo root (it is git-ignored):
 
 ```bash
 GOOGLE_CLOUD_PROJECT=<PROJECT_ID>
-GOOGLE_CLOUD_LOCATION=us-west1
+GOOGLE_CLOUD_LOCATION=global          # Gemini models are served from the global endpoint
 GOOGLE_GENAI_USE_VERTEXAI=True
 EMBEDDING_LOCATION=us-west1
 TAVILY_API_KEY=<optional>
@@ -216,17 +216,41 @@ cd frontend && CI=true npm test
 
 ### Deploy to Cloud Run
 
-`backend/static/figures/` and `backend/bm25_cache.pkl` are produced by ingestion and are git-ignored, so run section 6.4 before deploying. The container copies both from your working tree.
+The app runs as the Cloud Run service **`benchiq`** in **`us-west1`** (project `medical-lab-chatbot`). Images are built locally with Docker and pushed to the Artifact Registry repository `us-west1-docker.pkg.dev/medical-lab-chatbot/benchiq`, tagged `app:v1`, `app:v2` and so on.
+
+`backend/static/figures/` and `backend/bm25_cache.pkl` are produced by ingestion and are git-ignored, so run section 6.4 before building. The image copies both from your working tree, along with `frontend/build/`.
+
+**Every release** (bump the tag each time):
 
 ```bash
-cd frontend && npm run build && cd ..
+TAG=v5
+IMAGE=us-west1-docker.pkg.dev/medical-lab-chatbot/benchiq/app:$TAG
 
-gcloud run deploy benchiq --source . --region us-west1 --allow-unauthenticated \
-  --set-env-vars ENVIRONMENT=production,GOOGLE_CLOUD_PROJECT=<PROJECT_ID>,GOOGLE_CLOUD_LOCATION=us-west1,GOOGLE_GENAI_USE_VERTEXAI=True,ALLOWED_ORIGINS=<SERVICE_URL>
+(cd frontend && npm run build)
+docker build --platform linux/amd64 -t $IMAGE .     # Cloud Run needs amd64 (Apple Silicon builds arm64 by default)
+docker push $IMAGE
+gcloud run deploy benchiq --image $IMAGE --region us-west1
 ```
 
-- **API key:** in production, store the Tavily key as the Secret Manager secret `tavily-api-key`, and give the Cloud Run service account the Secret Accessor role.
-- **Cold starts:** the service scales to zero, so the first visit after an idle period starts a new instance. The page loads straight away, and the figure-search model warms up in the background while you type. For a live demo, add `--min-instances=1` and remove it afterwards, because an always-on instance is billed while idle.
+Deploying with only `--image` keeps every other setting of the service. If the push is refused, run `gcloud auth configure-docker us-west1-docker.pkg.dev` once.
+
+**First deploy only** (creates the repository and sets the full configuration):
+
+```bash
+gcloud artifacts repositories create benchiq --repository-format=docker --location=us-west1
+
+gcloud run deploy benchiq --image $IMAGE --region us-west1 --allow-unauthenticated \
+  --service-account medical-chat-runner@medical-lab-chatbot.iam.gserviceaccount.com \
+  --cpu 1 --memory 1Gi --timeout 150 --max-instances 3 --cpu-boost \
+  --set-env-vars ENVIRONMENT=production,GOOGLE_CLOUD_PROJECT=medical-lab-chatbot,GOOGLE_CLOUD_LOCATION=global,GOOGLE_GENAI_USE_VERTEXAI=True,EMBEDDING_LOCATION=us-west1,GEMINI_MODEL=gemini-3.5-flash-lite,THINKING_LEVEL=MEDIUM \
+  --set-secrets TAVILY_API_KEY=tavily-api-key:latest
+```
+
+- **Settings:** `--max-instances 3` caps spend, `--timeout 150` covers the 120 s generation timeout, and `--cpu-boost` speeds up container start.
+- **Service account:** `medical-chat-runner` has the Vertex AI User, Cloud Datastore User, Discovery Engine Viewer (for the ranker), Secret Manager Secret Accessor and Logs Writer roles. The `tavily-api-key` secret must exist in Secret Manager.
+- **Check a release:** `curl https://benchiq-iddh5pfxza-uw.a.run.app/warmup` should return `{"status":"warm"}`.
+- **Cold starts:** the service scales to zero, so the first visit after an idle period starts a new instance. The page loads straight away, and the figure-search model warms up in the background while you type.
+- **Demo day:** add `--min-instances=1` to the deploy, then afterwards run `gcloud run services update benchiq --region us-west1 --min-instances=0`, because an always-on instance is billed while idle.
 
 ## 8. 📊 Evaluation
 
