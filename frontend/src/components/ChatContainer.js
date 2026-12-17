@@ -3,6 +3,7 @@ import { Box, Typography, Chip, IconButton, Drawer } from '@mui/material';
 import LightModeIcon from '@mui/icons-material/LightMode';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import MenuIcon from '@mui/icons-material/Menu';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import MessageList from './MessageList';
 import MessageInput from './MessageInput';
 import Sidebar from './Sidebar';
@@ -49,6 +50,11 @@ function ChatContainer() {
     document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
     localStorage.setItem('theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
+
+  useEffect(() => {
+    // Fire-and-forget: lets the server finish loading the figure-search model while the user types.
+    fetch(`${API_URL}/warmup`).catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetch(`${API_URL}/models`)
@@ -325,6 +331,31 @@ function ChatContainer() {
           </Box>
         </Box>
 
+        {/* Disclaimer */}
+        <Box sx={{ display: 'flex', justifyContent: 'center', margin: '10px 8px 0 8px', flexShrink: 0 }}>
+          <Box
+            role="note"
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '3px 10px',
+              borderRadius: '999px',
+              border: '1px solid var(--border)',
+              backgroundColor: 'var(--bg-secondary)',
+              color: 'var(--text-muted)',
+              fontSize: '0.68rem',
+              lineHeight: 1.35,
+              textAlign: 'center',
+            }}
+          >
+            <InfoOutlinedIcon sx={{ fontSize: 13, flexShrink: 0 }} />
+            <span>
+              Reference aid only: don't rely on AI answers alone for critical decisions.
+            </span>
+          </Box>
+        </Box>
+
         {/* Messages */}
         <MessageList messages={messages} loading={loading} agentStatus={agentStatus} />
 
@@ -349,6 +380,7 @@ function ChatContainer() {
             onVoice={voice.open}
           />
         </Box>
+
       </Box>
 
       <VoiceMode voice={voice} />

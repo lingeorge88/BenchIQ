@@ -29,12 +29,12 @@ async def lifespan(app: FastAPI):
         for m in config.ALLOWED_MODELS
     }
     chat.init(runners, session_service)
-    # Pay the multimodal-embedding cold start during startup, not on the first figure question.
-    try:
-        from app.retrieval.multimodal import warm_up
-        await asyncio.wait_for(asyncio.to_thread(warm_up), timeout=30)
-    except asyncio.TimeoutError:
-        logging.getLogger("medical_chat").warning("multimodal embedding warm-up timed out; continuing")
+    # Warm the multimodal embedding model in the background instead of blocking startup.
+    # Blocking kept the port closed, so on a cold Cloud Run instance even the page itself
+    # (served by this app) waited up to 30 s. Now the page loads at once, and the frontend's
+    # GET /warmup keeps a request open while this finishes, so Cloud Run keeps CPU allocated.
+    from app.retrieval.multimodal import warm_up
+    app.state.warmup_task = asyncio.create_task(asyncio.to_thread(warm_up))
     print(f"ADK agent ready (env={config.ENVIRONMENT}, models={list(runners)})")
     yield
 

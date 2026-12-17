@@ -35,15 +35,30 @@ def _get_model():
     return _model
 
 
-def warm_up() -> None:
+_warm = False
+_warm_lock = threading.Lock()
+
+
+def warm_up() -> bool:
     """Load the SDK/model and make one tiny embedding call so the first user figure search
-    doesn't pay the cold start (observed 8-27 s on a fresh Cloud Run instance)."""
-    start = time.time()
-    try:
-        embed_text_multimodal("analyzer")
-        logger.info(f"multimodal embedding warm-up done in {int((time.time() - start) * 1000)} ms")
-    except Exception as e:  # never block startup on this
-        logger.warning(f"multimodal embedding warm-up failed: {e}")
+    doesn't pay the cold start (observed 8-27 s on a fresh Cloud Run instance).
+
+    Idempotent and safe to call from several threads: the first caller does the work, later
+    callers wait for it and then return at once. Returns True once the model is warm."""
+    global _warm
+    if _warm:
+        return True
+    with _warm_lock:
+        if _warm:
+            return True
+        start = time.time()
+        try:
+            embed_text_multimodal("analyzer")
+            _warm = True
+            logger.info(f"multimodal embedding warm-up done in {int((time.time() - start) * 1000)} ms")
+        except Exception as e:  # best effort: a figure search will simply load the model itself
+            logger.warning(f"multimodal embedding warm-up failed: {e}")
+        return _warm
 
 
 def embed_image(image_bytes: bytes) -> List[float]:
